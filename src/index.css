@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Dark mode (default) */
+  .dark body,
+  .dark {
+    @apply bg-dark-bg text-white;
+  }
+
+  /* Light mode */
+  html:not(.dark) body,
+  html:not(.dark) {
+    @apply bg-light-bg text-gray-900;
+  }
+
+  .dark ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+
+  html:not(.dark) ::selection {
+    @apply bg-primary-500/30 text-primary-900;
+  }
+}
+
+@layer components {
+  /* Glass card — dark */
+  .dark .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+  /* Glass card — light */
+  html:not(.dark) .glass {
+    @apply bg-white/80 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-lg shadow-gray-200/50;
+  }
+
+  .dark .glass-dark {
+    @apply bg-dark-card/80 backdrop-blur-xl border border-dark-border rounded-2xl;
+  }
+  html:not(.dark) .glass-dark {
+    @apply bg-white backdrop-blur-xl border border-gray-200 rounded-2xl shadow-md;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-accent to-primary-500 bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold rounded-xl
+           hover:from-primary-500 hover:to-primary-400 transition-all duration-300 shadow-lg shadow-primary-500/25
+           hover:shadow-primary-500/40 transform hover:-translate-y-0.5;
+  }
+
+  /* Secondary button — dark */
+  .dark .btn-secondary {
+    @apply px-8 py-3 bg-white/10 backdrop-blur-sm text-white font-semibold rounded-xl
+           border border-white/20 hover:bg-white/20 transition-all duration-300
+           hover:border-white/30 transform hover:-translate-y-0.5;
+  }
+  /* Secondary button — light */
+  html:not(.dark) .btn-secondary {
+    @apply px-8 py-3 bg-gray-100 backdrop-blur-sm text-gray-800 font-semibold rounded-xl
+           border border-gray-300 hover:bg-gray-200 transition-all duration-300
+           hover:border-gray-400 transform hover:-translate-y-0.5;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-32 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar — dark */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-dark-border rounded-full;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary-500/50;
+}
+
+/* Custom scrollbar — light */
+html:not(.dark) ::-webkit-scrollbar {
+  width: 8px;
+}
+html:not(.dark) ::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary-500/50;
+}
+
+/* Animation utilities */
+.animate-in {
+  animation: animateIn 0.6s ease-out forwards;
+}
+
+@keyframes animateIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
