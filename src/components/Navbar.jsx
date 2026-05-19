@@ -39,8 +39,10 @@ export default function Navbar() {
     const fetchLogo = async () => {
       const { data, error } = await supabase.from('site_settings').select('logo_url, site_title').order('created_at', { ascending: false }).limit(1)
       if (!error && data && data.length > 0 && isMounted) {
-        setLogoUrl(data[0].logo_url || '')
+        setLogoUrl(data[0].logo_url || '/favicon.png')
         setBrandTitle(data[0].site_title || 'Hamza CodeFlix')
+      } else if (isMounted) {
+        setLogoUrl('/favicon.png')
       }
     }
 
