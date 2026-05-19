@@ -37,7 +37,7 @@ A production-ready, premium portfolio website for Muhammad Hamza - AI Engineer, 
 
 ```bash
 git clone <your-repo-url>
-cd hamza-portfolio
+cd Hamza-Portfolio-Website
 npm install
 ```
 
