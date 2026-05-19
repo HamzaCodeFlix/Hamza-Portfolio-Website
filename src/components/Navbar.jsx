@@ -68,9 +68,9 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center group-hover:scale-110 transition-transform">
               {logoUrl ? (
-                <img src={logoUrl} alt="Logo" className="w-6 h-6 object-contain" />
+                <img src={logoUrl} alt="Logo" className="w-9 h-9 object-contain" />
               ) : (
                 <Code2 className="w-5 h-5 text-white" />
               )}

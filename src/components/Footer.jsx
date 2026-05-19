@@ -107,9 +107,9 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center overflow-hidden">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center overflow-hidden">
                 {logoUrl ? (
-                  <img src={logoUrl} alt="Logo" className="w-6 h-6 object-contain" />
+                  <img src={logoUrl} alt="Logo" className="w-9 h-9 object-contain" />
                 ) : (
                   <span className="text-sm font-semibold text-white">H</span>
                 )}
