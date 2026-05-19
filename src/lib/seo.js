@@ -3,7 +3,7 @@ export const siteConfig = {
   title: 'AI Engineer | Machine Learning Engineer | Full Stack Developer',
   description: 'Muhammad Hamza is a BS Artificial Intelligence student at Barani Institute of Information and Technology in Pakistan specializing in Machine Learning, RAG systems, LLM applications, and Full Stack Development.',
   url: 'https://your-domain.netlify.app',
-  ogImage: '/og-image.jpg',
+  ogImage: '/og-image.png',
   links: {
     github: 'https://github.com/HamzaCodeFlix',
     linkedin: 'https://www.linkedin.com/in/muhammadhamzacoder/',
